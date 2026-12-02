@@ -14,16 +14,189 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string
+          id: string
+          last_seen_at: string | null
+          max_cpu: number
+          max_creates_per_hour: number
+          max_memory_gb: number
+          max_sandboxes: number
+          max_storage_gb: number
+          suspended_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string
+          id: string
+          last_seen_at?: string | null
+          max_cpu?: number
+          max_creates_per_hour?: number
+          max_memory_gb?: number
+          max_sandboxes?: number
+          max_storage_gb?: number
+          suspended_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string
+          id?: string
+          last_seen_at?: string | null
+          max_cpu?: number
+          max_creates_per_hour?: number
+          max_memory_gb?: number
+          max_sandboxes?: number
+          max_storage_gb?: number
+          suspended_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      sandbox_events: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          message: string
+          metadata: NonNullable<Json>
+          sandbox_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          message: string
+          metadata?: NonNullable<Json>
+          sandbox_id?: string | null
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          message?: string
+          metadata?: NonNullable<Json>
+          sandbox_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sandbox_events_sandbox_id_fkey"
+            columns: ["sandbox_id"]
+            isOneToOne: false
+            referencedRelation: "sandboxes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sandbox_events_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sandboxes: {
+        Row: {
+          cpu: number
+          created_at: string
+          disk_gb: number
+          error_message: string | null
+          id: string
+          image: string
+          last_started_at: string | null
+          memory_gb: number
+          name: string
+          provider_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cpu: number
+          created_at?: string
+          disk_gb: number
+          error_message?: string | null
+          id?: string
+          image: string
+          last_started_at?: string | null
+          memory_gb: number
+          name: string
+          provider_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cpu?: number
+          created_at?: string
+          disk_gb?: number
+          error_message?: string | null
+          id?: string
+          image?: string
+          last_started_at?: string | null
+          memory_gb?: number
+          name?: string
+          provider_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sandboxes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +323,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

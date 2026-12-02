@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796225209344,
+      "tag": "0000_create_cloudnet_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796225294383,
+      "tag": "0001_enforce_sandbox_quotas",
+      "breakpoints": true
+    }
+  ]
 }
