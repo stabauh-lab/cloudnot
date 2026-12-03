@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminPage,
 });
 
-type AdminData = ReturnType<typeof useSuspenseQuery<ReturnType<typeof import("@/lib/cloudnet.functions").getAdminOverview>>>;
+
 
 function AdminPage() {
   const { data, refetch, isRefetching } = useSuspenseQuery(adminQueryOptions());

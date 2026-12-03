@@ -5,8 +5,8 @@ const limits = { max_sandboxes: 2, max_cpu: 4, max_memory_gb: 8, max_storage_gb:
 
 describe("CloudNet free-plan quotas", () => {
   it("blocks a third sandbox when the two-sandbox limit is reached", () => {
-    const existing = [{ cpu: 1, memory_gb: 2, disk_gb: 5 }];
-    expect(() => assertSandboxQuota({ ...limits, max_sandboxes: 1 }, existing, { cpu: 1, memoryGb: 2, diskGb: 5 })).toThrow("Sandbox limit reached (1)");
+    const existing = [{ cpu: 1, memory_gb: 2, disk_gb: 5 }, { cpu: 1, memory_gb: 2, disk_gb: 5 }];
+    expect(() => assertSandboxQuota(limits, existing, { cpu: 1, memoryGb: 2, diskGb: 5 })).toThrow("Sandbox limit reached (2)");
   });
 
   it("blocks allocations above four total vCPU", () => {

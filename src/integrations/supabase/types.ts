@@ -194,6 +194,36 @@ export type Database = {
         }
         Returns: boolean
       }
+      reserve_sandbox: {
+        Args: {
+          _cpu: number
+          _disk: number
+          _image: string
+          _memory: number
+          _name: string
+        }
+        Returns: {
+          cpu: number
+          created_at: string
+          disk_gb: number
+          error_message: string | null
+          id: string
+          image: string
+          last_started_at: string | null
+          memory_gb: number
+          name: string
+          provider_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "sandboxes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       app_role: "admin" | "user"

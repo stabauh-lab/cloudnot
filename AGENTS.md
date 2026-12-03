@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## CloudNet architecture
+
+- Use TanStack Start server functions and server routes rather than Express; the hosted runtime requires bundled serverless handlers.
+- Keep the infrastructure SDK in server-only modules and sanitize its errors; private credentials and internal provider branding must not reach the browser.
+- Reserve sandbox resources through the authenticated database RPC, then mutate infrastructure records server-side after owner or admin verification; browser writes could forge provider IDs and bypass isolation.
+- Keep roles in the protected user_roles table and quotas in profile fields editable only by privileged server operations; profile edits must not grant privileges.
+- Use infrastructure sessions for real command execution and on-demand polling for long-running output; never manufacture Linux output or resource measurements.

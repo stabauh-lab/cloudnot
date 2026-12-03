@@ -59,7 +59,8 @@ async function recordEvent(
   action: string,
   message: string,
 ): Promise<void> {
-  const { error } = await context.supabase.from("sandbox_events").insert({
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { error } = await supabaseAdmin.from("sandbox_events").insert({
     user_id: context.userId,
     sandbox_id: sandboxId,
     action,
@@ -72,7 +73,8 @@ async function syncSandbox(context: AuthContext, sandbox: SandboxRecord): Promis
   if (!sandbox.provider_id || sandbox.status === "deleting") return sandbox;
   try {
     const provider = await getProviderSandbox(sandbox.provider_id);
-    const { data, error } = await context.supabase
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
       .from("sandboxes")
       .update({
         status: provider.status,
@@ -148,24 +150,16 @@ export const createSandbox = createServerFn({ method: "POST" })
     if (existingError) fail(existingError);
     assertSandboxQuota(profile, existing ?? [], data);
 
-    const { data: local, error } = await ctx.supabase
-      .from("sandboxes")
-      .insert({
-        user_id: ctx.userId,
-        name: data.name.trim(),
-        image: data.image,
-        cpu: data.cpu,
-        memory_gb: data.memoryGb,
-        disk_gb: data.diskGb,
-        status: "creating",
-      })
-      .select("*")
-      .single();
+    const { data: local, error } = await ctx.supabase.rpc("reserve_sandbox", {
+      _name: data.name.trim(), _image: data.image, _cpu: data.cpu,
+      _memory: data.memoryGb, _disk: data.diskGb,
+    });
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     if (error || !local) fail(error ?? new Error("Could not reserve sandbox resources."));
 
     try {
       const provider = await createProviderSandbox(data, local.id, ctx.userId);
-      const { data: created, error: updateError } = await ctx.supabase
+      const { data: created, error: updateError } = await supabaseAdmin
         .from("sandboxes")
         .update({
           provider_id: provider.providerId,
@@ -183,7 +177,7 @@ export const createSandbox = createServerFn({ method: "POST" })
       await recordEvent(ctx, local.id, "ready", `${local.name} is running and ready to use`);
       return created;
     } catch (error) {
-      await ctx.supabase.from("sandboxes").update({ status: "error", error_message: "Sandbox creation failed. Delete this record and try again." }).eq("id", local.id);
+      await supabaseAdmin.from("sandboxes").update({ status: "error", error_message: "Sandbox creation failed. Delete this record and try again." }).eq("id", local.id);
       await recordEvent(ctx, local.id, "error", `${local.name} could not be created`);
       fail(error);
     }
@@ -199,24 +193,25 @@ export const sandboxAction = createServerFn({ method: "POST" })
     await activeProfile(ctx);
     const sandbox = await ownedSandbox(ctx, data.sandboxId);
     const action = data.action as SandboxAction;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     if (!sandbox.provider_id) {
       if (action !== "delete") throw new Error("This sandbox has no active infrastructure. Delete it and create a new one.");
-      await ctx.supabase.from("sandboxes").delete().eq("id", sandbox.id);
+      await supabaseAdmin.from("sandboxes").delete().eq("id", sandbox.id);
       await recordEvent(ctx, null, "deleted", `${sandbox.name} was deleted`);
       return { deleted: true, sandbox: null };
     }
     const transitional = action === "delete" ? "deleting" : action === "stop" ? "stopping" : action === "restart" ? "restarting" : "starting";
-    await ctx.supabase.from("sandboxes").update({ status: transitional, error_message: null }).eq("id", sandbox.id);
+    await supabaseAdmin.from("sandboxes").update({ status: transitional, error_message: null }).eq("id", sandbox.id);
     try {
       const provider = await providerSandboxAction(sandbox.provider_id, action);
       if (action === "delete") {
-        const { error } = await ctx.supabase.from("sandboxes").delete().eq("id", sandbox.id);
+        const { error } = await supabaseAdmin.from("sandboxes").delete().eq("id", sandbox.id);
         if (error) fail(error);
         await recordEvent(ctx, null, "deleted", `${sandbox.name} was deleted`);
         return { deleted: true, sandbox: null };
       }
       if (!provider) throw new Error("The sandbox state could not be confirmed.");
-      const { data: updated, error } = await ctx.supabase
+      const { data: updated, error } = await supabaseAdmin
         .from("sandboxes")
         .update({
           status: provider.status,
@@ -230,7 +225,7 @@ export const sandboxAction = createServerFn({ method: "POST" })
       await recordEvent(ctx, sandbox.id, action, `${sandbox.name}: ${action} completed`);
       return { deleted: false, sandbox: updated };
     } catch (error) {
-      await ctx.supabase.from("sandboxes").update({ status: "error", error_message: "The last infrastructure operation failed." }).eq("id", sandbox.id);
+      await supabaseAdmin.from("sandboxes").update({ status: "error", error_message: "The last infrastructure operation failed." }).eq("id", sandbox.id);
       fail(error);
     }
   });
@@ -408,11 +403,11 @@ export const adminSandboxAction = createServerFn({ method: "POST" })
       if (data.action === "delete") await supabaseAdmin.from("sandboxes").delete().eq("id", sandbox.id);
       return { success: true };
     }
-    await providerSandboxAction(sandbox.provider_id, data.action);
+    const provider = await providerSandboxAction(sandbox.provider_id, data.action);
     if (data.action === "delete") {
       await supabaseAdmin.from("sandboxes").delete().eq("id", sandbox.id);
     } else {
-      await supabaseAdmin.from("sandboxes").update({ status: data.action === "stop" ? "stopped" : "running", error_message: null }).eq("id", sandbox.id);
+      await supabaseAdmin.from("sandboxes").update({ status: provider?.status ?? "error", error_message: provider?.errorMessage ?? null }).eq("id", sandbox.id);
     }
     await supabaseAdmin.from("sandbox_events").insert({ user_id: sandbox.user_id, sandbox_id: data.action === "delete" ? null : sandbox.id, action: `admin_${data.action}`, message: `Administrator completed ${data.action} on ${sandbox.name}` });
     return { success: true };

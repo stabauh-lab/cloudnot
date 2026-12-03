@@ -17,6 +17,8 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedSandboxesSandboxIdRouteImport } from './routes/_authenticated/sandboxes/$sandboxId'
+import { Route as ApiSandboxesIndexRouteImport } from './routes/api/sandboxes.index'
+import { Route as ApiSandboxesSplatRouteImport } from './routes/api/sandboxes.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +60,16 @@ const AuthenticatedSandboxesSandboxIdRoute =
     path: '/sandboxes/$sandboxId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiSandboxesIndexRoute = ApiSandboxesIndexRouteImport.update({
+  id: '/api/sandboxes/',
+  path: '/api/sandboxes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSandboxesSplatRoute = ApiSandboxesSplatRouteImport.update({
+  id: '/api/sandboxes/$',
+  path: '/api/sandboxes/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,6 +79,8 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/sandboxes/$sandboxId': typeof AuthenticatedSandboxesSandboxIdRoute
+  '/api/sandboxes/$': typeof ApiSandboxesSplatRoute
+  '/api/sandboxes/': typeof ApiSandboxesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,6 +90,8 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/sandboxes/$sandboxId': typeof AuthenticatedSandboxesSandboxIdRoute
+  '/api/sandboxes/$': typeof ApiSandboxesSplatRoute
+  '/api/sandboxes': typeof ApiSandboxesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,6 +103,8 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/sandboxes/$sandboxId': typeof AuthenticatedSandboxesSandboxIdRoute
+  '/api/sandboxes/$': typeof ApiSandboxesSplatRoute
+  '/api/sandboxes/': typeof ApiSandboxesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,6 +116,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/profile'
     | '/sandboxes/$sandboxId'
+    | '/api/sandboxes/$'
+    | '/api/sandboxes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -107,6 +127,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/profile'
     | '/sandboxes/$sandboxId'
+    | '/api/sandboxes/$'
+    | '/api/sandboxes'
   id:
     | '__root__'
     | '/'
@@ -117,6 +139,8 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/profile'
     | '/_authenticated/sandboxes/$sandboxId'
+    | '/api/sandboxes/$'
+    | '/api/sandboxes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -124,6 +148,8 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiSandboxesSplatRoute: typeof ApiSandboxesSplatRoute
+  ApiSandboxesIndexRoute: typeof ApiSandboxesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -184,6 +210,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSandboxesSandboxIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/sandboxes/': {
+      id: '/api/sandboxes/'
+      path: '/api/sandboxes'
+      fullPath: '/api/sandboxes/'
+      preLoaderRoute: typeof ApiSandboxesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sandboxes/$': {
+      id: '/api/sandboxes/$'
+      path: '/api/sandboxes/$'
+      fullPath: '/api/sandboxes/$'
+      preLoaderRoute: typeof ApiSandboxesSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -209,6 +249,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiSandboxesSplatRoute: ApiSandboxesSplatRoute,
+  ApiSandboxesIndexRoute: ApiSandboxesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

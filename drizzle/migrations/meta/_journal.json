@@ -15,6 +15,13 @@
       "when": 1796225294383,
       "tag": "0001_enforce_sandbox_quotas",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796258019552,
+      "tag": "0002_protect_infrastructure_identifiers",
+      "breakpoints": true
     }
   ]
 }

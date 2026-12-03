@@ -70,7 +70,7 @@ async function guard<T>(operation: () => Promise<T>): Promise<T> {
   try {
     return await operation();
   } catch (error) {
-    console.error("CloudNet infrastructure operation failed", error);
+    console.error("CloudNet infrastructure operation failed");
     if (error instanceof Error && /not connected yet/.test(error.message)) throw error;
     throw new Error("CloudNet could not reach this sandbox. Check its state and try again.");
   }
