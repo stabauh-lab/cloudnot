@@ -17,6 +17,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedSandboxesSandboxIdRouteImport } from './routes/_authenticated/sandboxes/$sandboxId'
+import { Route as AuthenticatedTerminalSandboxIdRouteImport } from './routes/_authenticated/terminal/$sandboxId'
 import { Route as ApiSandboxesIndexRouteImport } from './routes/api/sandboxes.index'
 import { Route as ApiSandboxesSplatRouteImport } from './routes/api/sandboxes.$'
 
@@ -60,6 +61,12 @@ const AuthenticatedSandboxesSandboxIdRoute =
     path: '/sandboxes/$sandboxId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTerminalSandboxIdRoute =
+  AuthenticatedTerminalSandboxIdRouteImport.update({
+    id: '/terminal/$sandboxId',
+    path: '/terminal/$sandboxId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiSandboxesIndexRoute = ApiSandboxesIndexRouteImport.update({
   id: '/api/sandboxes/',
   path: '/api/sandboxes/',
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/sandboxes/$sandboxId': typeof AuthenticatedSandboxesSandboxIdRoute
+  '/terminal/$sandboxId': typeof AuthenticatedTerminalSandboxIdRoute
   '/api/sandboxes/$': typeof ApiSandboxesSplatRoute
   '/api/sandboxes/': typeof ApiSandboxesIndexRoute
 }
@@ -90,6 +98,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/sandboxes/$sandboxId': typeof AuthenticatedSandboxesSandboxIdRoute
+  '/terminal/$sandboxId': typeof AuthenticatedTerminalSandboxIdRoute
   '/api/sandboxes/$': typeof ApiSandboxesSplatRoute
   '/api/sandboxes': typeof ApiSandboxesIndexRoute
 }
@@ -103,6 +112,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/sandboxes/$sandboxId': typeof AuthenticatedSandboxesSandboxIdRoute
+  '/_authenticated/terminal/$sandboxId': typeof AuthenticatedTerminalSandboxIdRoute
   '/api/sandboxes/$': typeof ApiSandboxesSplatRoute
   '/api/sandboxes/': typeof ApiSandboxesIndexRoute
 }
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/profile'
     | '/sandboxes/$sandboxId'
+    | '/terminal/$sandboxId'
     | '/api/sandboxes/$'
     | '/api/sandboxes/'
   fileRoutesByTo: FileRoutesByTo
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/profile'
     | '/sandboxes/$sandboxId'
+    | '/terminal/$sandboxId'
     | '/api/sandboxes/$'
     | '/api/sandboxes'
   id:
@@ -139,6 +151,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/profile'
     | '/_authenticated/sandboxes/$sandboxId'
+    | '/_authenticated/terminal/$sandboxId'
     | '/api/sandboxes/$'
     | '/api/sandboxes/'
   fileRoutesById: FileRoutesById
@@ -210,6 +223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSandboxesSandboxIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/terminal/$sandboxId': {
+      id: '/_authenticated/terminal/$sandboxId'
+      path: '/terminal/$sandboxId'
+      fullPath: '/terminal/$sandboxId'
+      preLoaderRoute: typeof AuthenticatedTerminalSandboxIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/sandboxes/': {
       id: '/api/sandboxes/'
       path: '/api/sandboxes'
@@ -232,6 +252,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedSandboxesSandboxIdRoute: typeof AuthenticatedSandboxesSandboxIdRoute
+  AuthenticatedTerminalSandboxIdRoute: typeof AuthenticatedTerminalSandboxIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -239,6 +260,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedSandboxesSandboxIdRoute: AuthenticatedSandboxesSandboxIdRoute,
+  AuthenticatedTerminalSandboxIdRoute: AuthenticatedTerminalSandboxIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

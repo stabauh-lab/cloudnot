@@ -14,3 +14,6 @@
 - [x] Set free storage to 10 GiB in validation, database, and screens
 - [x] Add the requested external hyperlink
 - [x] Verify terminal and storage changes
+- [ ] Move Open to an owner-protected CloudNet terminal page and remove provider labels
+- [ ] Open the sponsored link every second app click and block detected ad blockers
+- [ ] Test sponsor timing, ad-block handling, and the embedded terminal page

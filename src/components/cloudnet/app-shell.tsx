@@ -45,7 +45,7 @@ export function AppShell() {
         )}
       </nav>
       <div className="mt-auto p-4">
-        <a href="https://arwf.org/4/7e7778bcaa811e5d1ec33c0837f51469" target="_blank" rel="noopener noreferrer sponsored" className="mb-4 block text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground">Sponsored link</a>
+        <a href="https://arwf.org/4/7e7778bcaa811e5d1ec33c0837f51469" target="_blank" rel="noopener noreferrer sponsored" data-sponsor-link className="mb-4 block text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground">Sponsored link</a>
         <div className="mb-3 rounded-xl border border-border bg-secondary/35 p-3">
           <div className="flex items-center justify-between text-xs"><span className="font-semibold">Free plan</span><span className="text-success">Active</span></div>
           <p className="mt-1.5 text-[11px] leading-4 text-muted-foreground">{data.sandboxes.length} of {data.profile.max_sandboxes} sandboxes allocated. No automatic charges.</p>

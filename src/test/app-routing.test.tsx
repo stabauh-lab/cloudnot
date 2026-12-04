@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the dedicated browser terminal page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/terminal/sandbox-123");
+
+    expect(matches.at(-1)?.routeId).toBe("/_authenticated/terminal/$sandboxId");
+  });
 });
