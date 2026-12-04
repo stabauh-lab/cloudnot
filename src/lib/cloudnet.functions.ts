@@ -20,6 +20,7 @@ import {
   executeProviderCommand,
   getProviderMetrics,
   getProviderSandbox,
+  getProviderTerminalUrl,
   listProviderFiles,
   pollProviderCommand,
   providerSandboxAction,
@@ -228,6 +229,17 @@ export const sandboxAction = createServerFn({ method: "POST" })
       await supabaseAdmin.from("sandboxes").update({ status: "error", error_message: "The last infrastructure operation failed." }).eq("id", sandbox.id);
       fail(error);
     }
+  });
+
+export const getTerminalUrl = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: unknown) => z.object({ sandboxId: sandboxIdSchema }).parse(data))
+  .handler(async ({ data, context }) => {
+    const ctx = context as AuthContext;
+    await activeProfile(ctx);
+    const sandbox = await ownedSandbox(ctx, data.sandboxId);
+    if (!sandbox.provider_id) throw new Error("Sandbox infrastructure is unavailable.");
+    return getProviderTerminalUrl(sandbox.provider_id);
   });
 
 export const executeCommand = createServerFn({ method: "POST" })

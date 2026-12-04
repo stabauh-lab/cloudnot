@@ -22,6 +22,13 @@
       "when": 1796258019552,
       "tag": "0002_protect_infrastructure_identifiers",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796351220336,
+      "tag": "0003_free_storage_10_gib",
+      "breakpoints": true
     }
   ]
 }

@@ -32,7 +32,8 @@ use the editor.
 ## CloudNet architecture
 
 - Use TanStack Start server functions and server routes rather than Express; the hosted runtime requires bundled serverless handlers.
-- Keep the infrastructure SDK in server-only modules and sanitize its errors; private credentials and internal provider branding must not reach the browser.
+- Keep the infrastructure SDK in server-only modules and sanitize its errors; private API credentials must not reach the browser.
 - Reserve sandbox resources through the authenticated database RPC, then mutate infrastructure records server-side after owner or admin verification; browser writes could forge provider IDs and bypass isolation.
 - Keep roles in the protected user_roles table and quotas in profile fields editable only by privileged server operations; profile edits must not grant privileges.
-- Use infrastructure sessions for real command execution and on-demand polling for long-running output; never manufacture Linux output or resource measurements.
+- Embed the provider's web terminal using a port-scoped, one-hour signed URL issued only after active-account and sandbox-owner verification; this provides a real PTY without exposing the provider API key. Keep signed URLs in component memory, out of logs and persistent storage.
+- Keep infrastructure sessions for API command execution and on-demand polling; never manufacture Linux output or resource measurements.

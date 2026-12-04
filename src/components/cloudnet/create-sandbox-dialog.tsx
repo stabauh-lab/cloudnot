@@ -84,7 +84,7 @@ export function CreateSandboxDialog({ open, onOpenChange, profile, sandboxes }: 
             <Label htmlFor="disk-size">Storage</Label>
             <Select value={String(diskGb)} onValueChange={(value) => setDiskGb(Number(value))}>
               <SelectTrigger id="disk-size" className="h-11 bg-background"><HardDrive className="mr-2 size-4 text-muted-foreground" /><SelectValue /></SelectTrigger>
-              <SelectContent>{[5, 10, 15, 20].map((size) => <SelectItem key={size} value={String(size)}>{size} GiB SSD</SelectItem>)}</SelectContent>
+              <SelectContent>{[5, 10].map((size) => <SelectItem key={size} value={String(size)}>{size} GiB SSD</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div className="rounded-xl border border-primary/15 bg-primary/5 p-3 text-xs leading-5 text-muted-foreground">

@@ -1,6 +1,6 @@
 # CloudNet
 
-CloudNet provides real Linux sandboxes, authenticated lifecycle management, stateful browser command sessions, and a file manager.
+CloudNet provides real Linux sandboxes, authenticated lifecycle management, Daytona's browser terminal, and a file manager.
 
 ## Development
 
@@ -23,7 +23,7 @@ The app uses TanStack Start instead of Express because the hosting environment r
 
 ## Account and quota protections
 
-Default account allocation is two sandboxes, four total vCPU, eight GiB memory, twenty GiB disk, and three creations per hour. Database resource reservations lock the profile row to prevent simultaneous creations from bypassing limits. Browser clients cannot modify provider IDs, resource allocations, ownership, or infrastructure status. Roles are stored separately from editable profile details.
+Default account allocation is two sandboxes, four total vCPU, eight GiB memory, ten GiB disk, and three creations per hour. Database resource reservations lock the profile row to prevent simultaneous creations from bypassing limits. Browser clients cannot modify provider IDs, resource allocations, ownership, or infrastructure status. Roles are stored separately from editable profile details.
 
 The customer-facing plan has no automatic charges. **The app owner still pays any infrastructure-provider and Lovable Cloud costs.** Account allocation quotas are not a monthly compute-credit budget. Configure spending limits on the infrastructure account before opening public signup at scale.
 
@@ -43,14 +43,16 @@ These are first-party app endpoints, not a delegated third-party integration API
 
 ## Current operational boundaries
 
-- Terminal commands execute in a persistent infrastructure session. This is a command console, not a full PTY: programs requiring an interactive TTY and Ctrl+C process interruption are not supported yet.
-- Output polling continues while the console is mounted. Background processes can persist in the sandbox, but reconnecting does not restore a currently displayed command's output stream.
+- The browser embeds Daytona's real web terminal on port 22222. Only an active sandbox owner can request its port-scoped signed URL; links expire after one hour and Reconnect issues a fresh link. No private provider API key is sent to the browser.
+- The terminal supports interactive shell input and process interruption through the provider's PTY. Reconnecting opens a terminal connection; shell-state restoration follows the provider's behavior.
 - File transfers are limited to 5 MB; text editing uses UTF-8.
 - Resource allocation is read from real infrastructure. Metrics unavailable from the provider are shown as unavailable rather than invented.
 - Admin lists currently show at most 1,000 accounts and sandbox records; production-scale pagination and global aggregate reporting are still needed above that size.
 - The Linux image choices are validated image references; account/provider availability and image build support can vary.
-- A published-runtime soak test, billing/credit exhaustion handling, full PTY support, and broader multi-user security tests remain necessary before describing this as production-ready at scale.
+- A published-runtime soak test, billing/credit exhaustion handling, and broader multi-user security tests remain necessary before describing this as production-ready at scale.
 
 ## Verified in the editor
 
 A temporary test account created a real Debian sandbox, ran `uname -a`, wrote and edited a real file, confirmed file contents through the UI, stopped and restarted the sandbox, and deleted it. The mobile dashboard fit a 390-pixel viewport. Resource quota unit tests and routing tests passed.
+
+The replacement Daytona web terminal was verified in a newly created 10 GiB sandbox: `tty` returned `/dev/pts/0` through the embedded terminal. The database returned a 10 GiB account quota, the mobile page had no horizontal overflow, all seven quota/routing tests passed, and the test sandbox was deleted.

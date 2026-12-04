@@ -103,6 +103,15 @@ export async function getProviderSandbox(providerId: string): Promise<ProviderSn
   return guard(async () => snapshot(await client().get(providerId)));
 }
 
+export async function getProviderTerminalUrl(providerId: string): Promise<{ url: string; expiresAt: number }> {
+  return guard(async () => {
+    const sandbox = await providerForRunningSandbox(providerId);
+    const expiresInSeconds = 3600;
+    const signed = await sandbox.getSignedPreviewUrl(22222, expiresInSeconds);
+    return { url: signed.url, expiresAt: Date.now() + expiresInSeconds * 1000 };
+  });
+}
+
 export async function providerSandboxAction(providerId: string, action: SandboxAction): Promise<ProviderSnapshot | null> {
   return guard(async () => {
     const daytona = client();

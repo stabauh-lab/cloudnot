@@ -28,7 +28,7 @@ export const createSandboxSchema = z.object({
   image: z.enum(SANDBOX_IMAGES.map((image) => image.id) as [string, ...string[]]),
   cpu: z.number().int().min(1).max(4),
   memoryGb: z.number().int().min(1).max(8),
-  diskGb: z.number().int().min(5).max(20),
+  diskGb: z.number().int().min(5).max(10),
 });
 
 export type CreateSandboxInput = z.infer<typeof createSandboxSchema>;

@@ -10,3 +10,7 @@
 - [x] Document setup, deployment, and current limitations
 - [ ] Verify designated admin account and email recovery end-to-end — waits for account creation and email confirmation
 - [ ] Verify published-runtime behavior — waits for publication
+- [x] Replace command console with Daytona's real browser terminal
+- [x] Set free storage to 10 GiB in validation, database, and screens
+- [x] Add the requested external hyperlink
+- [x] Verify terminal and storage changes
