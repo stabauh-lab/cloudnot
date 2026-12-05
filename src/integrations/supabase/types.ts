@@ -17,6 +17,7 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          country_code: string | null
           created_at: string
           display_name: string
           id: string
@@ -26,12 +27,15 @@ export type Database = {
           max_memory_gb: number
           max_sandboxes: number
           max_storage_gb: number
+          referral_code: string
+          referral_rewarded_at: string | null
           suspended_at: string | null
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           avatar_url?: string | null
+          country_code?: string | null
           created_at?: string
           display_name?: string
           id: string
@@ -41,11 +45,14 @@ export type Database = {
           max_memory_gb?: number
           max_sandboxes?: number
           max_storage_gb?: number
+          referral_code?: string
+          referral_rewarded_at?: string | null
           suspended_at?: string | null
           updated_at?: string
         }
         Update: {
           avatar_url?: string | null
+          country_code?: string | null
           created_at?: string
           display_name?: string
           id?: string
@@ -55,10 +62,49 @@ export type Database = {
           max_memory_gb?: number
           max_sandboxes?: number
           max_storage_gb?: number
+          referral_code?: string
+          referral_rewarded_at?: string | null
           suspended_at?: string | null
           updated_at?: string
         }
         Relationships: []
+      }
+      referrals: {
+        Row: {
+          created_at: string
+          id: string
+          referred_id: string
+          referrer_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          referred_id: string
+          referrer_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          referred_id?: string
+          referrer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referrals_referred_id_fkey"
+            columns: ["referred_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referrals_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sandbox_events: {
         Row: {
@@ -187,6 +233,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_referral: {
+        Args: { _code: string; _country_code: string; _referred_id: string }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

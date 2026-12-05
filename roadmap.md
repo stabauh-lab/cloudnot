@@ -17,3 +17,7 @@
 - [ ] Move Open to an owner-protected CloudNet terminal page and remove provider labels
 - [ ] Open the sponsored link every second app click and block detected ad blockers
 - [ ] Test sponsor timing, ad-block handling, and the embedded terminal page
+- [ ] Redesign the public homepage with a richer product presentation
+- [ ] Add genuine referral tracking with country detection and 10/20 verified-referral thresholds
+- [ ] Unlock 32 GiB total memory only after the referral threshold is reached
+- [ ] Verify referral attribution, country rules, quota enforcement, and homepage layout

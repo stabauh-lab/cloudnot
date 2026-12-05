@@ -8,8 +8,9 @@ import { CloudNetLogo } from "@/components/cloudnet/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { REFERRAL_STORAGE_KEY } from "@/lib/referrals";
 
-const searchSchema = z.object({ mode: z.enum(["signin", "signup", "forgot"]).optional() });
+const searchSchema = z.object({ mode: z.enum(["signin", "signup", "forgot"]).optional(), ref: z.string().regex(/^[A-Z0-9]{10}$/).optional() });
 export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
   head: () => ({ meta: [
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/auth")({
 type Mode = "signin" | "signup" | "forgot";
 
 function AuthPage() {
-  const { mode: requestedMode } = Route.useSearch();
+  const { mode: requestedMode, ref: referralCode } = Route.useSearch();
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>(requestedMode ?? "signin");
   const [email, setEmail] = useState("");
@@ -36,6 +37,9 @@ function AuthPage() {
   const [confirmationSent, setConfirmationSent] = useState(false);
 
   useEffect(() => { setMode(requestedMode ?? "signin"); }, [requestedMode]);
+  useEffect(() => {
+    if (referralCode) window.localStorage.setItem(REFERRAL_STORAGE_KEY, referralCode);
+  }, [referralCode]);
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => { if (data.session) navigate({ to: "/dashboard" }); });
   }, [navigate]);

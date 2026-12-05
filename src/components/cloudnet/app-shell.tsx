@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Activity, ChevronRight, Gauge, LogOut, Menu, Plus, ShieldCheck, TerminalSquare, UserRound, X } from "lucide-react";
+import { Activity, ChevronRight, Gauge, Gift, LogOut, Menu, Plus, ShieldCheck, TerminalSquare, UserRound, X } from "lucide-react";
 import { CloudNetLogo } from "./logo";
 import { CreateSandboxDialog } from "./create-sandbox-dialog";
+import { ReferralClaim } from "./referral-claim";
 import { dashboardQueryOptions } from "@/lib/cloudnet-queries";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
 const navigation = [
   { to: "/dashboard", label: "Overview", icon: Gauge },
   { to: "/profile", label: "Profile & limits", icon: UserRound },
+  { to: "/referrals", label: "Referral rewards", icon: Gift },
 ] as const;
 
 export function AppShell() {
@@ -61,6 +63,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen bg-background">
+      <ReferralClaim />
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-sidebar-border bg-sidebar lg:flex">{nav}</aside>
       <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur-xl lg:hidden">
         <CloudNetLogo to="/dashboard" />

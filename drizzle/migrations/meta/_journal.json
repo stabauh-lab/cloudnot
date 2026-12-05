@@ -29,6 +29,20 @@
       "when": 1796351220336,
       "tag": "0003_free_storage_10_gib",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796475409051,
+      "tag": "0004_add_verified_referral_rewards",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796475587896,
+      "tag": "0005_set_referral_reward_32_gib",
+      "breakpoints": true
     }
   ]
 }
